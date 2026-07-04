@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>华人眼镜 · 济宁 | 医学验光与专业配镜</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700;900&family=Noto+Sans+SC:wght@400;500;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F6F9FA;
+    --bg-alt:#EBF2F3;
+    --panel:#FFFFFF;
+    --ink:#12262A;
+    --ink-soft:#4E6A70;
+    --teal-deep:#0E4B52;
+    --teal:#1C7A82;
+    --teal-light:#5FA9AC;
+    --amber:#DE9E33;
+    --amber-soft:#F3D9A6;
+    --line:#D7E3E5;
+    --shadow: 0 20px 50px -25px rgba(14,75,82,0.35);
+    --radius: 18px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Noto Sans SC', sans-serif;
+    line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;display:block;}
+  a{color:inherit;text-decoration:none;}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 28px;}
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12.5px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--teal);
+    font-weight:700;
+    display:flex;align-items:center;gap:10px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:22px;height:1.5px;background:var(--amber);
+    display:inline-block;
+  }
+  h1,h2,h3{font-family:'Noto Serif SC', serif;color:var(--teal-deep);letter-spacing:0.01em;}
+  :focus-visible{outline:2.5px solid var(--amber);outline-offset:3px;}
+
+  /* ---------- Header ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(246,249,250,0.88);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:18px 0;
+  }
+  .logo{
+    display:flex;align-items:center;gap:10px;
+    font-family:'Noto Serif SC',serif;
+    font-weight:900;font-size:20px;color:var(--teal-deep);
+  }
+  .logo svg{width:30px;height:30px;flex:none;}
+  .logo small{
+    display:block;font-family:'JetBrains Mono',monospace;
+    font-size:10px;letter-spacing:0.12em;color:var(--ink-soft);font-weight:500;
+  }
+  .nav-links{display:flex;align-items:center;gap:34px;}
+  .nav-links a{
+    font-size:14.5px;color:var(--ink-soft);font-weight:500;position:relative;
+    padding:4px 0;
+  }
+  .nav-links a::after{
+    content:"";position:absolute;left:0;bottom:-2px;width:0;height:2px;background:var(--amber);
+    transition:width .25s ease;
+  }
+  .nav-links a:hover::after{width:100%;}
+  .nav-cta{
+    background:var(--teal-deep);color:#fff !important;
+    padding:11px 22px;border-radius:999px;font-weight:700;font-size:14px;
+    box-shadow:0 10px 24px -12px rgba(14,75,82,0.6);
+    transition:transform .2s ease, background .2s ease;
+  }
+  .nav-cta:hover{background:var(--teal);transform:translateY(-1px);}
+  .nav-toggle{display:none;}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;overflow:hidden;
+    padding:96px 0 80px;
+    background:linear-gradient(180deg, var(--bg) 0%, var(--bg-alt) 100%);
+  }
+  .chart-bg{
+    position:absolute;inset:0;pointer-events:none;
+    display:flex;flex-direction:column;align-items:center;
+    justify-content:flex-start;gap:26px;padding-top:40px;
+    opacity:0.06;color:var(--teal-deep);
+    font-family:'Noto Serif SC',serif;font-weight:700;letter-spacing:0.3em;
+    user-select:none;
+  }
+  .chart-bg div:nth-child(1){font-size:110px;}
+  .chart-bg div:nth-child(2){font-size:78px;letter-spacing:0.25em;}
+  .chart-bg div:nth-child(3){font-size:54px;letter-spacing:0.2em;}
+  .chart-bg div:nth-child(4){font-size:36px;letter-spacing:0.15em;}
+
+  .hero-grid{
+    position:relative;z-index:2;
+    display:grid;grid-template-columns:1.05fr 0.95fr;gap:56px;align-items:center;
+  }
+  .hero h1{
+    font-size:clamp(34px, 4.6vw, 54px);
+    line-height:1.28;font-weight:900;margin:18px 0 22px;
+  }
+  .hero h1 em{
+    font-style:normal;color:var(--amber);
+    background:linear-gradient(180deg, transparent 62%, var(--amber-soft) 62%);
+  }
+  .hero p.lead{
+    color:var(--ink-soft);font-size:16.5px;max-width:480px;margin-bottom:32px;
+  }
+  .hero-actions{display:flex;gap:16px;flex-wrap:wrap;}
+  .btn-primary{
+    background:var(--teal-deep);color:#fff;padding:14px 28px;border-radius:999px;
+    font-weight:700;font-size:15px;box-shadow:var(--shadow);
+    border:none;cursor:pointer;transition:transform .2s ease,background .2s ease;
+  }
+  .btn-primary:hover{background:var(--teal);transform:translateY(-2px);}
+  .btn-ghost{
+    border:1.5px solid var(--teal-deep);color:var(--teal-deep);
+    padding:13px 26px;border-radius:999px;font-weight:700;font-size:15px;
+    transition:background .2s ease,color .2s ease;
+  }
+  .btn-ghost:hover{background:var(--teal-deep);color:#fff;}
+
+  .hero-stats{display:flex;gap:30px;margin-top:38px;}
+  .hero-stats .stat b{
+    display:block;font-family:'JetBrains Mono',monospace;font-size:24px;color:var(--teal-deep);font-weight:700;
+  }
+  .hero-stats .stat span{font-size:12.5px;color:var(--ink-soft);}
+
+  /* ---- Signature: focus/clarity slider ---- */
+  .focus-card{
+    background:var(--panel);border-radius:24px;box-shadow:var(--shadow);
+    padding:26px 26px 22px;border:1px solid var(--line);
+  }
+  .focus-card .fc-label{
+    display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px;
+  }
+  .focus-card .fc-label span{font-size:13px;color:var(--ink-soft);font-weight:500;}
+  .focus-card .fc-label strong{font-family:'JetBrains Mono',monospace;color:var(--teal);font-size:13px;}
+  .compare-wrap{
+    position:relative;height:230px;border-radius:14px;overflow:hidden;
+    background:var(--bg-alt);border:1px solid var(--line);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .compare-layer{
+    position:absolute;inset:0;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;text-align:center;padding:20px;
+  }
+  .compare-blurred{filter:blur(7px);opacity:0.85;}
+  .compare-blurred .row{color:var(--ink-soft);font-family:'Noto Serif SC',serif;}
+  .compare-sharp{
+    clip-path:inset(0 68% 0 0);
+    transition:clip-path .05s linear;
+  }
+  .compare-sharp .row{color:var(--teal-deep);font-family:'Noto Serif SC',serif;font-weight:700;}
+  .compare-layer .row:nth-child(1){font-size:30px;letter-spacing:0.08em;margin-bottom:8px;}
+  .compare-layer .row:nth-child(2){font-size:19px;letter-spacing:0.06em;margin-bottom:6px;}
+  .compare-layer .row:nth-child(3){font-size:14px;letter-spacing:0.04em;}
+  .compare-divider{
+    position:absolute;top:0;bottom:0;width:2px;background:var(--amber);
+    left:32%;transform:translateX(-1px);
+    box-shadow:0 0 0 4px rgba(222,158,51,0.18);
+  }
+  .compare-divider::after{
+    content:"⇔";position:absolute;top:50%;left:50%;
+    transform:translate(-50%,-50%);
+    width:30px;height:30px;border-radius:50%;
+    background:var(--amber);color:#fff;font-size:14px;
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 6px 14px -4px rgba(222,158,51,0.6);
+  }
+  input[type=range].focus-slider{
+    width:100%;margin-top:16px;-webkit-appearance:none;appearance:none;
+    height:4px;background:var(--line);border-radius:4px;outline:none;
+  }
+  input[type=range].focus-slider::-webkit-slider-thumb{
+    -webkit-appearance:none;width:20px;height:20px;border-radius:50%;
+    background:var(--amber);cursor:pointer;border:3px solid #fff;
+    box-shadow:0 4px 10px -2px rgba(222,158,51,0.7);
+  }
+  .fc-caption{font-size:12.5px;color:var(--ink-soft);margin-top:10px;text-align:center;}
+
+  /* ---------- Section shell ---------- */
+  section{padding:88px 0;}
+  .section-head{max-width:600px;margin-bottom:52px;}
+  .section-head h2{font-size:clamp(26px,3vw,36px);margin:14px 0 12px;font-weight:700;}
+  .section-head p{color:var(--ink-soft);font-size:15.5px;}
+  .divider-e{
+    display:flex;align-items:center;gap:14px;justify-content:center;margin:0 auto 20px;
+    color:var(--line);font-family:'Noto Serif SC',serif;font-weight:700;
+  }
+  .divider-e span{font-size:20px;}
+  .divider-e span:nth-child(2){font-size:15px;}
+  .divider-e span:nth-child(3){font-size:11px;}
+  .divider-e::before,.divider-e::after{content:"";flex:1;height:1px;background:var(--line);}
+
+  /* ---------- Trust / assurance cards ---------- */
+  .trust{background:var(--panel);}
+  .card-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;}
+  .trust-card{
+    background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);
+    padding:28px 24px;transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .trust-card:hover{transform:translateY(-6px);box-shadow:var(--shadow);}
+  .trust-card .ic{
+    width:44px;height:44px;border-radius:12px;background:var(--teal-deep);
+    display:flex;align-items:center;justify-content:center;margin-bottom:16px;
+  }
+  .trust-card .ic svg{width:22px;height:22px;stroke:#fff;}
+  .trust-card h3{font-size:16.5px;color:var(--ink);margin-bottom:8px;font-weight:700;font-family:'Noto Sans SC',sans-serif;}
+  .trust-card p{font-size:13.8px;color:var(--ink-soft);}
+
+  /* ---------- Services ---------- */
+  .services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  .service-card{
+    background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+    padding:30px 26px;position:relative;overflow:hidden;
+  }
+  .service-card .num{
+    font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--teal-light);
+    font-weight:700;letter-spacing:0.1em;
+  }
+  .service-card h3{font-size:18px;margin:14px 0 10px;font-weight:700;color:var(--teal-deep);font-family:'Noto Serif SC',serif;}
+  .service-card p{font-size:14px;color:var(--ink-soft);}
+  .service-card::after{
+    content:"";position:absolute;right:-30px;bottom:-30px;width:110px;height:110px;
+    border-radius:50%;background:var(--bg-alt);z-index:0;
+  }
+  .service-card > *{position:relative;z-index:1;}
+
+  /* ---------- Knowledge / articles ---------- */
+  .knowledge{background:var(--bg-alt);}
+  .knowledge-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;}
+  .k-card{
+    background:var(--panel);border-radius:var(--radius);border:1px solid var(--line);
+    padding:28px;display:flex;gap:20px;transition:box-shadow .25s ease, transform .25s ease;
+  }
+  .k-card:hover{box-shadow:var(--shadow);transform:translateY(-4px);}
+  .k-card .k-icon{
+    flex:none;width:52px;height:52px;border-radius:14px;background:var(--amber-soft);
+    display:flex;align-items:center;justify-content:center;color:var(--teal-deep);
+    font-family:'Noto Serif SC',serif;font-weight:900;font-size:20px;
+  }
+  .k-card h3{font-size:16.5px;font-weight:700;color:var(--ink);margin-bottom:8px;font-family:'Noto Sans SC',sans-serif;}
+  .k-card p{font-size:13.8px;color:var(--ink-soft);margin-bottom:12px;}
+  .k-card .read{
+    font-size:12.5px;font-weight:700;color:var(--teal);display:inline-flex;align-items:center;gap:6px;
+  }
+  .k-card .read svg{width:13px;height:13px;stroke:var(--teal);transition:transform .2s ease;}
+  .k-card:hover .read svg{transform:translateX(4px);}
+
+  /* ---------- Stats band ---------- */
+  .stats-band{
+    background:var(--teal-deep);color:#fff;padding:56px 0;
+  }
+  .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;gap:20px;}
+  .stats-grid b{
+    display:block;font-family:'JetBrains Mono',monospace;font-size:clamp(28px,3.4vw,38px);
+    color:var(--amber-soft);font-weight:700;
+  }
+  .stats-grid span{font-size:13px;opacity:0.85;letter-spacing:0.02em;}
+
+  /* ---------- Locations ---------- */
+  .loc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  .loc-card{
+    background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+    padding:26px;
+  }
+  .loc-card h3{font-size:16.5px;color:var(--teal-deep);font-family:'Noto Serif SC',serif;margin-bottom:10px;font-weight:700;}
+  .loc-card p{font-size:13.8px;color:var(--ink-soft);margin-bottom:6px;}
+  .loc-card .tag{
+    display:inline-block;font-size:11.5px;font-family:'JetBrains Mono',monospace;
+    color:var(--teal);background:var(--bg-alt);padding:3px 10px;border-radius:999px;margin-bottom:12px;
+  }
+
+  /* ---------- CTA band ---------- */
+  .cta-band{
+    background:linear-gradient(135deg, var(--teal-deep), var(--teal));
+    border-radius:28px;padding:56px 48px;color:#fff;
+    display:flex;justify-content:space-between;align-items:center;gap:30px;
+    margin:0 auto;max-width:1160px;
+  }
+  .cta-band h2{color:#fff;font-size:clamp(22px,2.6vw,30px);margin-bottom:8px;}
+  .cta-band p{opacity:0.85;font-size:14.5px;max-width:420px;}
+  .cta-band .btn-primary{background:#fff;color:var(--teal-deep);box-shadow:none;}
+  .cta-band .btn-primary:hover{background:var(--amber-soft);}
+
+  /* ---------- Footer ---------- */
+  footer{background:var(--ink);color:#B9C6C8;padding:56px 0 28px;margin-top:80px;}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px;margin-bottom:36px;}
+  .foot-grid h4{color:#fff;font-size:14px;margin-bottom:14px;font-weight:700;}
+  .foot-grid a,.foot-grid p{font-size:13.5px;color:#9AACAE;display:block;margin-bottom:8px;}
+  .foot-logo{display:flex;align-items:center;gap:8px;color:#fff;font-family:'Noto Serif SC',serif;font-weight:900;font-size:18px;margin-bottom:12px;}
+  .foot-bottom{
+    border-top:1px solid rgba(255,255,255,0.1);padding-top:22px;
+    display:flex;justify-content:space-between;font-size:12px;color:#7E9092;flex-wrap:wrap;gap:10px;
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 900px){
+    .hero-grid{grid-template-columns:1fr;}
+    .card-grid{grid-template-columns:repeat(2,1fr);}
+    .services-grid{grid-template-columns:repeat(2,1fr);}
+    .knowledge-grid{grid-template-columns:1fr;}
+    .stats-grid{grid-template-columns:repeat(2,1fr);}
+    .loc-grid{grid-template-columns:1fr;}
+    .foot-grid{grid-template-columns:1fr 1fr;}
+    .nav-links{display:none;}
+    .cta-band{flex-direction:column;text-align:center;}
+  }
+  @media (max-width:600px){
+    .card-grid,.services-grid{grid-template-columns:1fr;}
+    .hero-stats{gap:18px;flex-wrap:wrap;}
+    .cta-band{padding:40px 26px;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important;animation:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <div class="logo">
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M2 12C2 12 5.5 6 12 6C18.5 6 22 12 22 12C22 12 18.5 18 12 18C5.5 18 2 12 2 12Z" stroke="#0E4B52" stroke-width="1.6"/>
+        <circle cx="12" cy="12" r="3.2" stroke="#DE9E33" stroke-width="1.6"/>
+      </svg>
+      <div>华人眼镜
+        <small>JINING OPTICAL · 医学验光</small>
+      </div>
+    </div>
+    <nav class="nav-links">
+      <a href="#trust">专业保障</a>
+      <a href="#services">服务项目</a>
+      <a href="#knowledge">验光知识</a>
+      <a href="#locations">门店信息</a>
+      <a href="#contact">联系我们</a>
+    </nav>
+    <a href="#contact" class="nav-cta">预约验光</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="chart-bg" aria-hidden="true">
+    <div>E</div><div>F P</div><div>T O Z</div><div>L P E D</div>
+  </div>
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">济宁本地 · 医学验光连锁</div>
+      <h1>看得清楚<br>才叫真正<em>看见</em></h1>
+      <p class="lead">华人眼镜深耕济宁十二年,由执业验光师主导每一次检查,用医学级设备取代"估摸着配",把每一副眼镜都当作一次视觉健康管理。</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn-primary">预约医学验光</a>
+        <a href="#services" class="btn-ghost">查看服务项目</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><b>12年</b><span>本地验光经验</span></div>
+        <div class="stat"><b>30,000+</b><span>累计服务顾客</span></div>
+        <div class="stat"><b>98%</b><span>顾客满意度</span></div>
+      </div>
+    </div>
+
+    <div class="focus-card">
+      <div class="fc-label">
+        <span>拖动滑块,体验"验光"前后的差别</span>
+        <strong id="fcPercent">32%</strong>
+      </div>
+      <div class="compare-wrap">
+        <div class="compare-layer compare-blurred">
+          <div class="row">看清世界</div>
+          <div class="row">从科学验光开始</div>
+          <div class="row">HUAREN OPTICAL · JINING</div>
+        </div>
+        <div class="compare-layer compare-sharp" id="sharpLayer">
+          <div class="row">看清世界</div>
+          <div class="row">从科学验光开始</div>
+          <div class="row">HUAREN OPTICAL · JINING</div>
+        </div>
+        <div class="compare-divider" id="divider"></div>
+      </div>
+      <input type="range" class="focus-slider" id="focusSlider" min="0" max="100" value="32">
+      <p class="fc-caption">左侧模拟未矫正视力,右侧为科学验光矫正后的清晰度</p>
+    </div>
+  </div>
+</section>
+
+<section class="trust" id="trust">
+  <div class="wrap">
+    <div class="divider-e" aria-hidden="true"><span>E</span><span>F P</span><span>T O Z</span></div>
+    <div class="section-head" style="margin:0 auto 52px;text-align:center;">
+      <div class="eyebrow" style="justify-content:center;">专业保障</div>
+      <h2>每一步验光,都有医学依据</h2>
+      <p>我们相信,配镜的专业程度,决定了视觉健康的下限。</p>
+    </div>
+    <div class="card-grid">
+      <div class="trust-card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M12 3v4M12 17v4M3 12h4M17 12h4" stroke-linecap="round"/><circle cx="12" cy="12" r="4.5"/></svg></div>
+        <h3>执业验光师团队</h3>
+        <p>全员持验光资格证上岗,平均执业年限8年以上,每次验光均由验光师本人复核。</p>
+      </div>
+      <div class="trust-card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12h8M12 8v8" stroke-linecap="round"/></svg></div>
+        <h3>标准化医学验光流程</h3>
+        <p>电脑验光、主觉验光、双眼视功能、瞳距瞳高逐项完成,拒绝"一分钟出结果"。</p>
+      </div>
+      <div class="trust-card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M4 12a8 8 0 1116 0 8 8 0 01-16 0z"/><path d="M12 8v4l3 2" stroke-linecap="round"/></svg></div>
+        <h3>进口检测设备</h3>
+        <p>配备角膜曲率仪、综合验光仪、眼压检测,量化每一组数据,而非凭经验判断。</p>
+      </div>
+      <div class="trust-card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M12 21s-7-4.6-7-10.2A4.8 4.8 0 0112 6a4.8 4.8 0 017 4.8C19 16.4 12 21 12 21z"/></svg></div>
+        <h3>配镜后跟踪服务</h3>
+        <p>配镜两周内提供免费复查与调整,儿童及渐进片顾客建立长期视力档案。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">服务项目</div>
+      <h2>从视力检查到日常佩戴,一站解决</h2>
+      <p>无论是学龄儿童、办公人群还是四十岁以上开始出现老花的顾客,都能找到对应的方案。</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="num">01 / 医学验光</div>
+        <h3>医学验光 · 综合视功能检查</h3>
+        <p>屈光度、眼位、双眼协调能力全面评估,尤其适合首次配镜或度数波动较大人群。</p>
+      </div>
+      <div class="service-card">
+        <div class="num">02 / 儿童视光</div>
+        <h3>儿童视力矫正与建档</h3>
+        <p>建立个人视力发育档案,定期跟踪眼轴变化,及时识别假性近视与用眼疲劳信号。</p>
+      </div>
+      <div class="service-card">
+        <div class="num">03 / 渐进焦点</div>
+        <h3>老花与渐进多焦点配镜</h3>
+        <p>为40岁以上及远近频繁切换人群定制渐进片,过渡自然,减少适应期不适感。</p>
+      </div>
+      <div class="service-card">
+        <div class="num">04 / 隐形眼镜</div>
+        <h3>定制隐形眼镜验配</h3>
+        <p>结合角膜曲率与眼表健康评估,提供软性、硬性及散光隐形眼镜验配指导。</p>
+      </div>
+      <div class="service-card">
+        <div class="num">05 / 功能镜片</div>
+        <h3>防蓝光 · 变色 · 太阳镜定制</h3>
+        <p>针对长时间用眼、户外强光等场景,提供对应镀膜与镜片材质建议。</p>
+      </div>
+      <div class="service-card">
+        <div class="num">06 / 术后跟踪</div>
+        <h3>屈光手术后视光跟踪</h3>
+        <p>为已做屈光手术的顾客提供定期视力复查与用眼建议,衔接术后长期视觉健康管理。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="knowledge" id="knowledge">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">验光知识分享</div>
+      <h2>关于视力,值得先弄清楚这几件事</h2>
+      <p>我们把日常问诊中最常被问到的问题,整理成通俗易懂的科普内容。</p>
+    </div>
+    <div class="knowledge-grid">
+      <div class="k-card">
+        <div class="k-icon">近</div>
+        <div>
+          <h3>近视究竟是怎么发生的?</h3>
+          <p>近视的核心是眼轴变长,导致光线聚焦在视网膜前方而非视网膜上。长期近距离用眼、户外活动不足会加速这一过程,而遗传只是其中一个诱因,并非唯一原因。</p>
+          <span class="read">阅读完整科普 <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </div>
+      </div>
+      <div class="k-card">
+        <div class="k-icon">验</div>
+        <div>
+          <h3>"测视力"和"医学验光"不是一回事</h3>
+          <p>视力表只能筛查是否看得清,而医学验光还包含屈光度、双眼视功能、眼位、瞳距等多项检查,是配镜处方的科学依据,直接决定佩戴是否舒适。</p>
+          <span class="read">阅读完整科普 <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </div>
+      </div>
+      <div class="k-card">
+        <div class="k-icon">童</div>
+        <div>
+          <h3>孩子多久应该检查一次视力?</h3>
+          <p>学龄儿童建议每3至6个月做一次视力检查,重点关注眼轴增长速度。若孩子出现频繁眯眼、歪头看东西,可能是视力下降的早期信号,不建议等到看不清才检查。</p>
+          <span class="read">阅读完整科普 <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </div>
+      </div>
+      <div class="k-card">
+        <div class="k-icon">渐</div>
+        <div>
+          <h3>渐进多焦点镜片只有老花才需要吗?</h3>
+          <p>渐进片确实常用于老花矫正,但同样适合需要频繁远近切换的人群,例如常看电脑又要看路的驾驶者。合理验配下,视野过渡自然,不会有明显的"跳跃感"。</p>
+          <span class="read">阅读完整科普 <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="stats-band">
+  <div class="wrap stats-grid">
+    <div><b>12</b><span>年本地专业验光经验</span></div>
+    <div><b>30,000+</b><span>累计服务顾客</span></div>
+    <div><b>3</b><span>济宁门店覆盖</span></div>
+    <div><b>98%</b><span>顾客满意度</span></div>
+  </div>
+</div>
+
+<section id="locations">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">门店信息</div>
+      <h2>济宁三家门店,就近预约验光</h2>
+      <p>以下为示例门店信息,建议替换为门店真实地址、电话与营业时间。</p>
+    </div>
+    <div class="loc-grid">
+      <div class="loc-card">
+        <span class="tag">任城区 · 总店</span>
+        <h3>华人眼镜 · 任城旗舰店</h3>
+        <p>地址:济宁市任城区古槐路 88 号</p>
+        <p>电话:0537-XXXXXXX</p>
+        <p>营业时间:09:00 – 21:00</p>
+      </div>
+      <div class="loc-card">
+        <span class="tag">高新区</span>
+        <h3>华人眼镜 · 高新万达店</h3>
+        <p>地址:济宁市高新区北湖路 建设银行西侧</p>
+        <p>电话:0537-XXXXXXX</p>
+        <p>营业时间:09:30 – 21:30</p>
+      </div>
+      <div class="loc-card">
+        <span class="tag">兖州区</span>
+        <h3>华人眼镜 · 兖州店</h3>
+        <p>地址:济宁市兖州区中山路 12 号</p>
+        <p>电话:0537-XXXXXXX</p>
+        <p>营业时间:09:00 – 20:30</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="cta-band">
+    <div>
+      <h2>让专业验光师,为你做一次真正的视力评估</h2>
+      <p>预约仅需一分钟,到店无需等待,验光师会根据检查结果给出配镜建议。</p>
+    </div>
+    <a href="tel:0537XXXXXXX" class="btn-primary">立即预约 · 0537-XXXXXXX</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-logo">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M2 12C2 12 5.5 6 12 6C18.5 6 22 12 22 12C22 12 18.5 18 12 18C5.5 18 2 12 2 12Z" stroke="#fff" stroke-width="1.6"/>
+            <circle cx="12" cy="12" r="3.2" stroke="#DE9E33" stroke-width="1.6"/>
+          </svg>
+          华人眼镜
+        </div>
+        <p>济宁本地医学验光与专业配镜连锁,专注视觉健康管理十二年。</p>
+      </div>
+      <div>
+        <h4>快速导航</h4>
+        <a href="#trust">专业保障</a>
+        <a href="#services">服务项目</a>
+        <a href="#knowledge">验光知识</a>
+      </div>
+      <div>
+        <h4>门店</h4>
+        <a href="#locations">任城旗舰店</a>
+        <a href="#locations">高新万达店</a>
+        <a href="#locations">兖州店</a>
+      </div>
+      <div>
+        <h4>联系方式</h4>
+        <p>0537-XXXXXXX</p>
+        <p>09:00 – 21:00</p>
+        <p>济宁市任城区古槐路 88 号</p>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 华人眼镜 Jining Optical. 本页为网站模板,门店信息与资质需替换为真实内容。</span>
+      <span>鲁ICP备XXXXXXXX号</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const slider = document.getElementById('focusSlider');
+  const sharpLayer = document.getElementById('sharpLayer');
+  const divider = document.getElementById('divider');
+  const percentLabel = document.getElementById('fcPercent');
+
+  function updateFocus(val){
+    sharpLayer.style.clipPath = `inset(0 ${100 - val}% 0 0)`;
+    divider.style.left = val + '%';
+    percentLabel.textContent = val + '%';
+  }
+  slider.addEventListener('input', (e) => updateFocus(e.target.value));
+  updateFocus(slider.value);
+</script>
+
+</body>
+</html>
